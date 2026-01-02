@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Summarizer</title>
+
+    <style>
+        .home-container {
+            margin-top: 100px;
+            margin-left: 300px;
+            margin-right: 300px;
+            padding: 40px;
+            background-color: bisque;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .home-container p {
+            font-style: italic;
+        }
+
+        /* File upload */
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #8b5e3c;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .file-upload:hover {
+            background-color: #6f4528;
+            transform: scale(1.05);
+        }
+
+        .file-hint {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #444;
+            font-style: italic;
+        }
+
+        /* Button */
+        button {
+            margin-top: 20px;
+            background-color: #5a3e2b;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #3f2a1c;
+            transform: scale(1.05);
+        }
+
+        button:disabled {
+            background-color: #999;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Summary box */
+        .summary-box {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff4e6;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .summary-box h3 {
+            margin-bottom: 10px;
+            color: #5a3e2b;
+        }
+
+        /* Loading text */
+        #loadingText {
+            margin-top: 15px;
+            font-size: 15px;
+            color: #333;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="home-container">
+    <h2>Welcome to the Document Summarizer</h2>
+    <p>~ summarize your document ~</p>
+
+    <form method="POST" action="{% url 'home' %}" enctype="multipart/form-data" id="uploadForm">
+        {% csrf_token %}
+
+        <label class="file-upload">
+            <input
+                type="file"
+                name="document"
+                accept=".pdf,.doc,.docx,.txt"
+                required
+            >
+            Choose Document
+        </label>
+
+        <p class="file-hint">Allowed formats: PDF, DOCX, TXT</p>
+
+        <button type="submit" id="submitBtn">Upload & Summarize</button>
+
+        <p id="loadingText">
+            ⏳ Summarizing your document, please wait...
+        </p>
+    </form>
+
+    {% if summary %}
+        <div class="summary-box">
+            <h3>SUMMARY</h3>
+            <p>{{ summary }}</p>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    const form = document.getElementById("uploadForm");
+    const button = document.getElementById("submitBtn");
+    const loadingText = document.getElementById("loadingText");
+
+    form.addEventListener("submit", function () {
+        button.innerText = "Please wait... summarizing";
+        button.disabled = true;
+        loadingText.style.display = "block";
+    });
+</script>
+
+</body>
+</html>

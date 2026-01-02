@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eee7e7;
+
+        }
+        .signup-container {
+            margin-left: 500px;
+            margin-top: 100px;
+            background-color:bisque ;
+            padding: 40px 40px;
+            border-radius: 15px;
+            box-shadow: black;
+            width:350px ;
+            text-align: center;
+            outline: black;
+        }
+        .signup-container h2 {
+            color: black;
+            margin-bottom: 30px; 
+        }
+        .signup-container input[type = "text"],
+        .signup-container input[type = "password"]{
+            width: 1;
+            padding:12px 15px;
+            margin: 10px 0 20px 0 ;
+            border-radius: 8px;
+            outline-color: black;
+        }
+        .signup-container input[type = "submit"]{
+            width: 100%;
+            padding:12px ;
+            border-radius:10px;
+            font-size: 16px;
+            border: none;
+            transition: background 0.3s;
+            background-color:rgba(219, 211, 217, 0.946);
+            color: black;
+            cursor:pointer;
+        }
+        .signup-container input[type = "submit"]:hover{
+            background-color: whitesmoke;
+        }
+        .signup-container a {
+            display: block;
+            margin-top: 15px;
+            color: black;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .signup-container a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            color: black;
+            margin-bottom: 10px;
+        }
+
+
+        
+
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>SignUp Page</h2>
+        {% if messages %}
+            {%for message in messages%}
+            <div class = "message">{{message}}</div>
+            {%endfor%}
+        {%endif%}
+    <form method="POST" action = "{%url 'signup'%}">
+        {%csrf_token%}
+        <input type="text" name = "username" placeholder="Username" required>
+        <input type="text" name="password" placeholder="Password" required>
+        <input type="text" name ="password2" placeholder="Confirm Password" required>
+        <input type="submit" value="Sign Up">
+
+    </form>
+
+
+
+
+    </div>
+</body>
+</html>
